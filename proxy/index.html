@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark" />
     <title>Webblox</title>
+    <link rel="icon" type="image/svg+xml" href="/blox/icon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet" />
@@ -37,12 +38,13 @@
         font: 800 22px/1 "Bricolage Grotesque", system-ui, sans-serif; letter-spacing: -0.02em;
         text-decoration: none; display: flex; align-items: center; gap: 8px;
       }
-      .brand svg { width: 24px; height: 24px; }
+      .brand svg, .brand img { width: 28px; height: 28px; display: block; border-radius: 7px; }
       .address { display: flex; gap: 6px; min-width: 0; }
       .nav {
         width: 38px; flex: none; border: 0; border-radius: 10px; background: transparent; color: var(--muted);
-        font-size: 18px; cursor: pointer;
+        display: grid; place-items: center; cursor: pointer;
       }
+      .nav svg { width: 18px; height: 18px; }
       .nav:hover { background: var(--line); color: var(--ink); }
       .url {
         flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px;
@@ -92,12 +94,16 @@
   <body>
     <header class="bar">
       <a class="brand" href="/" aria-label="Webblox, inicio">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" transform="rotate(12 12 12)" fill="#3d7bff"/><rect x="9.5" y="9.5" width="5" height="5" rx="1" transform="rotate(12 12 12)" fill="#171b26"/></svg>
+        <img src="/blox/icon.svg" alt="" width="28" height="28" />
         Webblox
       </a>
       <form class="address" id="addressForm">
-        <button class="nav" type="button" id="homeButton" title="Inicio de Roblox" aria-label="Inicio de Roblox">⌂</button>
-        <button class="nav" type="button" id="reloadButton" title="Recargar" aria-label="Recargar">↻</button>
+        <button class="nav" type="button" id="homeButton" title="Inicio de Roblox" aria-label="Inicio de Roblox">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="/blox/icons.svg#home"></use></svg>
+        </button>
+        <button class="nav" type="button" id="reloadButton" title="Recargar" aria-label="Recargar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="/blox/icons.svg#refresh"></use></svg>
+        </button>
         <label class="url">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 7V5a4 4 0 1 1 8 0v2h1v8H3V7h1Zm2 0h4V5a2 2 0 1 0-4 0v2Z"/></svg>
           <input id="urlInput" type="text" inputmode="url" spellcheck="false" aria-label="Dirección de Roblox" value="https://www.roblox.com/login" />

@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Roblox</title>
+  <title>Webblox</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
   <link rel="stylesheet" href="host.css">
 </head>
 <body>
@@ -39,7 +40,9 @@
       <p id="loading-error-code"></p>
       <button id="loading-error-leave" type="button">Leave</button>
     </section>
-    <button id="loading-cancel" type="button" aria-label="Cancel loading" title="Cancelar">×</button>
+    <button id="loading-cancel" type="button" aria-label="Cancel loading" title="Cancelar">
+      <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#close"></use></svg>
+    </button>
   </div>
   <div hidden><span id="server"></span><span id="proxyenabled"></span></div>
   <iframe id="expectedFrame" title="YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen hidden></iframe>

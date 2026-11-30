@@ -1218,7 +1218,7 @@ function gameItem(game) {
   const playBadge = document.createElement("span");
   playBadge.className = "game-play-badge";
   playBadge.setAttribute("aria-hidden", "true");
-  playBadge.textContent = "▶";
+  playBadge.append(svgIcon("play"));
   thumbWrap.append(icon, playBadge);
   const name = document.createElement("span");
   name.className = "name";
@@ -1230,6 +1230,22 @@ function gameItem(game) {
   button.addEventListener("click", () => play(game.placeId));
   item.append(button);
   return item;
+}
+
+function svgIcon(name, className = "ui-icon") {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("class", className);
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+  const use = document.createElementNS(ns, "use");
+  use.setAttribute("href", `icons.svg#${name}`);
+  svg.append(use);
+  return svg;
+}
+
+function iconMarkup(name, className = "ui-icon") {
+  return `<svg class="${className}" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#${name}"></use></svg>`;
 }
 
 async function fetchFriends(userId) {
@@ -1320,7 +1336,7 @@ function friendItem(friend) {
     const joinBtn = document.createElement("button");
     joinBtn.type = "button";
     joinBtn.className = "friend-join";
-    joinBtn.textContent = "Unirse";
+    joinBtn.append(svgIcon("play"), document.createTextNode("Unirse"));
     joinBtn.addEventListener("click", () => play(friend.placeId, friend.gameId));
     item.append(joinBtn);
   }
@@ -1340,15 +1356,13 @@ function showLauncher() {
       <div class="topbar-left">
         <div class="brand-row">
           <span class="brand-badge" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor">
-              <path d="M5.4 2.1 21.9 6.6 17.4 23.1 0.9 18.6 5.4 2.1Zm4.8 7.5-1.5 5.4 5.4 1.5 1.5-5.4-5.4-1.5Z"/>
-            </svg>
+            <img class="brand-logo" src="icon.svg" alt="" width="36" height="36">
           </span>
           <span class="brand-title">Webblox</span>
         </div>
         <nav class="nav-tabs" aria-label="Navegación">
-          <button type="button" class="nav-tab is-active" data-tab="home">Inicio</button>
-          <button type="button" class="nav-tab" data-tab="settings">Configuración</button>
+          <button type="button" class="nav-tab is-active" data-tab="home">${iconMarkup("home")}Inicio</button>
+          <button type="button" class="nav-tab" data-tab="settings">${iconMarkup("settings")}Configuración</button>
         </nav>
       </div>
       <div class="account-controls">
@@ -1363,8 +1377,11 @@ function showLauncher() {
     <div class="tab-panel" data-panel="home">
       <section class="glass-card search-card">
         <form role="search">
-          <input type="search" placeholder="Buscar experiencias o pegar enlace / Place ID de Roblox…" aria-label="Busca juegos o pega un enlace de juego" autocomplete="off" spellcheck="false">
-          <button type="submit">Buscar</button>
+          <div class="search-input-wrap">
+            ${iconMarkup("search")}
+            <input type="search" placeholder="Buscar experiencias o pegar enlace / Place ID de Roblox…" aria-label="Busca juegos o pega un enlace de juego" autocomplete="off" spellcheck="false">
+          </div>
+          <button type="submit">${iconMarkup("search")}Buscar</button>
         </form>
         <p class="launcher-status" role="status"></p>
         <ul class="launcher-games"></ul>
@@ -1372,8 +1389,8 @@ function showLauncher() {
 
       <section class="glass-card recent-card">
         <div class="section-head">
-          <h2>Continuar</h2>
-          <button type="button" class="ghost-btn recent-clear">Limpiar historial</button>
+          <h2>${iconMarkup("history")}Continuar</h2>
+          <button type="button" class="ghost-btn recent-clear">${iconMarkup("trash")}Limpiar historial</button>
         </div>
         <p class="friends-status recent-status">Cargando recientes…</p>
         <ul class="launcher-games recent-games"></ul>
@@ -1381,8 +1398,8 @@ function showLauncher() {
 
       <section class="glass-card friends-card" hidden>
         <div class="section-head">
-          <h2>Amigos</h2>
-          <button type="button" class="ghost-btn friends-refresh">Actualizar</button>
+          <h2>${iconMarkup("users")}Amigos</h2>
+          <button type="button" class="ghost-btn friends-refresh">${iconMarkup("refresh")}Actualizar</button>
         </div>
         <p class="friends-status">Cargando amigos…</p>
         <ul class="friends-list"></ul>
@@ -1391,26 +1408,54 @@ function showLauncher() {
 
     <div class="tab-panel settings-section" data-panel="settings" hidden>
       <section class="glass-card settings-group">
-        <h2 class="settings-group-title">Apariencia y Tema</h2>
+        <h2 class="settings-group-title">${iconMarkup("palette")}Apariencia y Tema</h2>
         <div class="setting-row">
           <div class="setting-meta">
             <span class="setting-title">Tema del launcher</span>
-            <span class="setting-desc">Fondo animado con transparencia (se pausa automáticamente al entrar a un juego para dar 100 % de GPU).</span>
+            <span class="setting-desc">Fondo animado con cristal translúcido (se pausa al entrar a un juego para dar 100 % de GPU).</span>
           </div>
-          <fieldset class="renderer-switch">
-            <label><input type="radio" name="theme" value="space"> Space</label>
-            <label><input type="radio" name="theme" value="aurora"> Aurora</label>
-            <label><input type="radio" name="theme" value="aero"> Frutiger Aero</label>
-            <label><input type="radio" name="theme" value="dark"> Oscuro</label>
+          <fieldset class="theme-grid">
+            <label class="theme-card">
+              <input type="radio" name="theme" value="space">
+              <span class="theme-swatch" data-swatch="space"></span>
+              <span class="theme-label">
+                <span class="theme-label-left">${iconMarkup("theme-space")}Space</span>
+                ${iconMarkup("check", "ui-icon theme-check")}
+              </span>
+            </label>
+            <label class="theme-card">
+              <input type="radio" name="theme" value="aurora">
+              <span class="theme-swatch" data-swatch="aurora"></span>
+              <span class="theme-label">
+                <span class="theme-label-left">${iconMarkup("theme-aurora")}Aurora</span>
+                ${iconMarkup("check", "ui-icon theme-check")}
+              </span>
+            </label>
+            <label class="theme-card">
+              <input type="radio" name="theme" value="aero">
+              <span class="theme-swatch" data-swatch="aero"></span>
+              <span class="theme-label">
+                <span class="theme-label-left">${iconMarkup("theme-aero")}Frutiger Aero</span>
+                ${iconMarkup("check", "ui-icon theme-check")}
+              </span>
+            </label>
+            <label class="theme-card">
+              <input type="radio" name="theme" value="dark">
+              <span class="theme-swatch" data-swatch="dark"></span>
+              <span class="theme-label">
+                <span class="theme-label-left">${iconMarkup("theme-dark")}Oscuro</span>
+                ${iconMarkup("check", "ui-icon theme-check")}
+              </span>
+            </label>
           </fieldset>
         </div>
       </section>
 
       <section class="glass-card settings-group">
-        <h2 class="settings-group-title">Gráficos y Motor de Roblox</h2>
+        <h2 class="settings-group-title">${iconMarkup("gpu")}Gráficos y Motor de Roblox</h2>
         <div class="setting-row">
           <div class="setting-meta">
-            <span class="setting-title">API gráfica</span>
+            <span class="setting-title">${iconMarkup("gpu")}API gráfica</span>
             <span class="setting-desc renderer-hint"></span>
           </div>
           <fieldset class="renderer-switch">
@@ -1421,7 +1466,7 @@ function showLauncher() {
         </div>
         <div class="setting-row">
           <div class="setting-meta">
-            <span class="setting-title">Escala de resolución</span>
+            <span class="setting-title">${iconMarkup("scale")}Escala de resolución</span>
             <span class="setting-desc quality-hint"></span>
           </div>
           <fieldset class="renderer-switch quality-switch">
@@ -1433,7 +1478,7 @@ function showLauncher() {
         </div>
         <div class="setting-row">
           <div class="setting-meta">
-            <span class="setting-title">Límite de FPS</span>
+            <span class="setting-title">${iconMarkup("gauge")}Límite de FPS</span>
             <span class="setting-desc">Controla el máximo de fotogramas por segundo del motor (FFlag TaskSchedulerTargetFps).</span>
           </div>
           <fieldset class="renderer-switch">
@@ -1446,21 +1491,21 @@ function showLauncher() {
         </div>
         <div class="setting-row">
           <div class="setting-meta">
-            <span class="setting-title">Optimizar GPU y HiDPI</span>
+            <span class="setting-title">${iconMarkup("zap")}Optimizar GPU y HiDPI</span>
             <span class="setting-desc">Activa Direct Scanout (alpha opaco), desactiva MSAA/HiDPI y prioriza la GPU dedicada.</span>
           </div>
           <label class="toggle-switch"><input type="checkbox" id="togglePerf"><span class="toggle-track"></span></label>
         </div>
         <div class="setting-row">
           <div class="setting-meta">
-            <span class="setting-title">Modo Ultra FPS</span>
+            <span class="setting-title">${iconMarkup("zap")}Modo Ultra FPS</span>
             <span class="setting-desc">Desactiva sombras, efectos PostFX y hierba 3D para exprimir el máximo de FPS.</span>
           </div>
           <label class="toggle-switch"><input type="checkbox" id="toggleUltra"><span class="toggle-track"></span></label>
         </div>
         <div class="setting-row">
           <div class="setting-meta">
-            <span class="setting-title">Mostrar contador de FPS</span>
+            <span class="setting-title">${iconMarkup("activity")}Mostrar contador de FPS</span>
             <span class="setting-desc">Muestra los FPS reales de la GPU y los milisegundos por frame en la esquina superior izquierda.</span>
           </div>
           <label class="toggle-switch"><input type="checkbox" id="toggleFps"><span class="toggle-track"></span></label>
@@ -1468,38 +1513,38 @@ function showLauncher() {
       </section>
 
       <section class="glass-card settings-group">
-        <h2 class="settings-group-title">Audio y Pantalla</h2>
+        <h2 class="settings-group-title">${iconMarkup("volume")}Audio y Pantalla</h2>
         <div class="setting-row">
           <div class="setting-meta">
-            <span class="setting-title">Silenciar audio del juego</span>
+            <span class="setting-title">${iconMarkup("volume")}Silenciar audio del juego</span>
             <span class="setting-desc">Silencia completamente el sonido del motor dentro de los juegos.</span>
           </div>
           <label class="toggle-switch"><input type="checkbox" id="toggleMute"><span class="toggle-track"></span></label>
         </div>
         <div class="setting-row">
           <div class="setting-meta">
-            <span class="setting-title">Mantener pantalla encendida</span>
+            <span class="setting-title">${iconMarkup("sun")}Mantener pantalla encendida</span>
             <span class="setting-desc">Evita que el equipo suspenda la pantalla mientras estás jugando (Screen Wake Lock).</span>
           </div>
           <label class="toggle-switch"><input type="checkbox" id="toggleWake"><span class="toggle-track"></span></label>
         </div>
         <div class="setting-row">
           <div class="setting-meta">
-            <span class="setting-title">Modo YouTube (<code>expectedFrame</code>)</span>
+            <span class="setting-title">${iconMarkup("tv")}Modo YouTube (<code>expectedFrame</code>)</span>
             <span class="setting-desc">Pulsa <b>Ctrl + Alt + Y</b> en cualquier momento (incluso dentro del juego) para abrir YouTube guardando tus datos y tu partida.</span>
           </div>
-          <button type="button" class="ghost-btn expected-open-btn">Abrir (Ctrl+Alt+Y)</button>
+          <button type="button" class="ghost-btn expected-open-btn">${iconMarkup("tv")}Abrir (Ctrl+Alt+Y)</button>
         </div>
       </section>
 
       <section class="glass-card downloader" aria-labelledby="downloader-title">
         <div class="section-head">
-          <h2 id="downloader-title">Motor y Almacenamiento</h2>
-          <button type="button" class="ghost-btn settings-reset">Restablecer configuración</button>
+          <h2 id="downloader-title">${iconMarkup("database")}Motor y Almacenamiento</h2>
+          <button type="button" class="ghost-btn settings-reset">${iconMarkup("reset")}Restablecer configuración</button>
         </div>
         <div class="setting-row">
           <div class="setting-meta">
-            <span class="setting-title">Red de conexión (Wisp)</span>
+            <span class="setting-title">${iconMarkup("globe")}Red de conexión (Wisp)</span>
             <span class="setting-desc">Direct Sockets conecta sin servidor; Wisp público usa wss://wisp.mercurywork.shop/.</span>
           </div>
           <fieldset class="renderer-switch">
@@ -1509,8 +1554,8 @@ function showLauncher() {
         </div>
         <p class="downloader-text">Comprobando…</p>
         <progress class="downloader-bar" max="1" value="0" hidden></progress>
-        <button type="button" class="downloader-button" hidden>Descargar</button>
-        <p class="cache-line" hidden><span class="cache-text"></span> <button type="button" class="cache-clear">Vaciar</button></p>
+        <button type="button" class="downloader-button" hidden>${iconMarkup("download")}Descargar</button>
+        <p class="cache-line" hidden><span class="cache-text"></span> <button type="button" class="cache-clear">${iconMarkup("trash")}Vaciar</button></p>
       </section>
     </div>`;
 
@@ -1605,7 +1650,7 @@ function showLauncher() {
     if (user?.name) {
       activeUserId = user.id ?? null;
       accountLabel.textContent = `${user.displayName ? `${user.displayName} (@${user.name})` : `@${user.name}`}${WISP === DIRECT_WISP_URL ? " · Direct" : ""}`;
-      accountBtn.textContent = "Cerrar sesión";
+      accountBtn.replaceChildren(svgIcon("logout"), document.createTextNode("Cerrar sesión"));
       accountBtn.classList.remove("primary");
       accountBtn.onclick = () => {
         forgetSession();
@@ -1624,7 +1669,7 @@ function showLauncher() {
       friendsCard.hidden = true;
       friendsList.replaceChildren();
       accountLabel.textContent = `Sin sesión${WISP === DIRECT_WISP_URL ? " · Direct" : ""}`;
-      accountBtn.textContent = "Iniciar sesión";
+      accountBtn.replaceChildren(svgIcon("login"), document.createTextNode("Iniciar sesión"));
       accountBtn.classList.add("primary");
       accountBtn.onclick = async () => {
         await askForSession(false, { allowCancel: true });
@@ -1635,10 +1680,19 @@ function showLauncher() {
   };
   void refreshAccount();
 
+  const syncRadioGroup = (name, selected) => {
+    const radios = [...launcher.querySelectorAll(`input[name="${name}"]`)];
+    for (const radio of radios) {
+      radio.checked = radio.value === selected;
+      radio.closest("label")?.classList.toggle("is-checked", radio.checked);
+    }
+    return radios;
+  };
+
   const currentTheme = savedTheme();
-  for (const radio of launcher.querySelectorAll('input[name="theme"]')) {
-    radio.checked = radio.value === currentTheme;
+  for (const radio of syncRadioGroup("theme", currentTheme)) {
     radio.addEventListener("change", () => {
+      syncRadioGroup("theme", radio.value);
       saveTheme(radio.value);
       startThemeBackground(themeCanvas, radio.value);
     });
@@ -1652,9 +1706,9 @@ function showLauncher() {
     webgl: "WebGL es más compatible y estable; puede ir algo más lento.",
   };
   const current = savedRenderer() ?? "";
-  for (const radio of launcher.querySelectorAll('input[name="renderer"]')) {
-    radio.checked = radio.value === current;
+  for (const radio of syncRadioGroup("renderer", current)) {
     radio.addEventListener("change", () => {
+      syncRadioGroup("renderer", radio.value);
       saveRenderer(radio.value || null);
       hint.textContent = hints[radio.value];
     });
@@ -1668,9 +1722,9 @@ function showLauncher() {
     "0.4": "Dibuja 16 % de los píxeles: máximo rendimiento en GPU integrada.",
   };
   const scale = savedScale();
-  for (const radio of launcher.querySelectorAll('input[name="scale"]')) {
-    radio.checked = radio.value === scale;
+  for (const radio of syncRadioGroup("scale", scale)) {
     radio.addEventListener("change", () => {
+      syncRadioGroup("scale", radio.value);
       saveScale(radio.value);
       qualityHint.textContent = qualityHints[radio.value];
     });
@@ -1678,15 +1732,17 @@ function showLauncher() {
   qualityHint.textContent = qualityHints[scale];
 
   const fpsCap = savedFpsCap();
-  for (const radio of launcher.querySelectorAll('input[name="fpsCap"]')) {
-    radio.checked = radio.value === fpsCap;
-    radio.addEventListener("change", () => saveFpsCap(radio.value));
+  for (const radio of syncRadioGroup("fpsCap", fpsCap)) {
+    radio.addEventListener("change", () => {
+      syncRadioGroup("fpsCap", radio.value);
+      saveFpsCap(radio.value);
+    });
   }
 
   const wispMode = WISP === DIRECT_WISP_URL ? "direct" : "public";
-  for (const radio of launcher.querySelectorAll('input[name="wispMode"]')) {
-    radio.checked = radio.value === wispMode;
+  for (const radio of syncRadioGroup("wispMode", wispMode)) {
     radio.addEventListener("change", () => {
+      syncRadioGroup("wispMode", radio.value);
       try {
         localStorage.setItem(WISP_KEY, radio.value === "public" ? "wss://wisp.mercurywork.shop/" : DIRECT_WISP_URL);
       } catch {}

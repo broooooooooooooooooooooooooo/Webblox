@@ -51,25 +51,103 @@ function mimeFor(filePath) {
 function makePngIcon(size = 192) {
   const rowBytes = 1 + size * 4;
   const raw = Buffer.alloc(rowBytes * size);
+  const sub = 3;
+  const invSub2 = 1 / (sub * sub);
+  const cos = Math.cos((-13 * Math.PI) / 180);
+  const sin = Math.sin((-13 * Math.PI) / 180);
+
+  const sdRoundRect = (px, py, hw, hh, r) => {
+    const ax = Math.abs(px) - hw + r;
+    const ay = Math.abs(py) - hh + r;
+    return Math.hypot(Math.max(ax, 0), Math.max(ay, 0)) + Math.min(Math.max(ax, ay), 0) - r;
+  };
+  const clamp = (v, lo = 0, hi = 1) => (v < lo ? lo : v > hi ? hi : v);
+  const mix = (a, b, t) => a + (b - a) * clamp(t);
+
   for (let y = 0; y < size; y++) {
     const rowStart = y * rowBytes;
     raw[rowStart] = 0;
     for (let x = 0; x < size; x++) {
+      let rAcc = 0, gAcc = 0, bAcc = 0, aAcc = 0;
+      for (let sy = 0; sy < sub; sy++) {
+        for (let sx = 0; sx < sub; sx++) {
+          const u = ((x + (sx + 0.5) / sub) / size) * 2 - 1;
+          const v = ((y + (sy + 0.5) / sub) / size) * 2 - 1;
+          const dOuter = sdRoundRect(u, v, 0.91, 0.91, 0.42);
+          if (dOuter > 0.02) continue;
+          const outerAlpha = clamp(1 - (dOuter + 0.005) / 0.025);
+
+          // Deep indigo-to-navy background gradient + upper cyan aura
+          const diag = clamp((u + v + 2) * 0.25);
+          let r = mix(25, 7, diag);
+          let g = mix(44, 12, diag);
+          let b = mix(92, 30, diag);
+          const halo = Math.exp(-((u + 0.34) ** 2 + (v + 0.52) ** 2) * 1.8) * 0.42;
+          r = mix(r, 56, halo);
+          g = mix(g, 189, halo);
+          b = mix(b, 248, halo);
+
+          // Top subtle glass sheen
+          if (v < -0.15 - 0.14 * Math.sin(u * 1.4)) {
+            r = mix(r, 255, 0.07);
+            g = mix(g, 255, 0.07);
+            b = mix(b, 255, 0.07);
+          }
+
+          // Subtle cobalt rim stroke
+          const rimFactor = Math.exp(-Math.abs(dOuter + 0.015) * 90) * 0.75;
+          r = mix(r, 125, rimFactor);
+          g = mix(g, 211, rimFactor);
+          b = mix(b, 252, rimFactor);
+
+          // Rotated outer squircle + inner cutout
+          const rx = u * cos - v * sin;
+          const ry = u * sin + v * cos;
+          const dBlock = sdRoundRect(rx, ry, 0.57, 0.57, 0.22);
+          const dHole = sdRoundRect(rx, ry, 0.20, 0.20, 0.08);
+          if (dBlock < 0.02) {
+            const bt = clamp((rx + ry + 1.1) * 0.45);
+            let br = mix(139, 29, bt);
+            let bgc = mix(228, 78, bt);
+            let bb = mix(255, 216, bt);
+            if (ry < -0.05 - 0.12 * rx) {
+              br = mix(br, 255, 0.32);
+              bgc = mix(bgc, 255, 0.32);
+              bb = mix(bb, 255, 0.32);
+            }
+            const blockRim = Math.exp(-Math.abs(dBlock + 0.012) * 100) * 0.5;
+            br = mix(br, 255, blockRim);
+            bgc = mix(bgc, 255, blockRim);
+            bb = mix(bb, 255, blockRim);
+
+            const bAlpha = clamp(1 - (dBlock + 0.005) / 0.025);
+            if (dHole < 0.02) {
+              const hAlpha = clamp(1 - (dHole + 0.005) / 0.025);
+              const holeRim = Math.exp(-Math.abs(dHole) * 110) * 0.72;
+              const hr = mix(9, 125, holeRim);
+              const hg = mix(19, 211, holeRim);
+              const hb = mix(46, 252, holeRim);
+              br = mix(br, hr, hAlpha);
+              bgc = mix(bgc, hg, hAlpha);
+              bb = mix(bb, hb, hAlpha);
+            }
+            r = mix(r, br, bAlpha);
+            g = mix(g, bgc, bAlpha);
+            b = mix(b, bb, bAlpha);
+          }
+
+          rAcc += r * outerAlpha;
+          gAcc += g * outerAlpha;
+          bAcc += b * outerAlpha;
+          aAcc += outerAlpha;
+        }
+      }
       const px = rowStart + 1 + x * 4;
-      const dx = x - size / 2;
-      const dy = y - size / 2;
-      const insideSquare = Math.abs(dx) < size * 0.34 && Math.abs(dy) < size * 0.34;
-      const insideHole = Math.abs(dx) < size * 0.11 && Math.abs(dy) < size * 0.11;
-      if (insideSquare && !insideHole) {
-        raw[px] = 0x3d;
-        raw[px + 1] = 0x7b;
-        raw[px + 2] = 0xff;
-        raw[px + 3] = 0xff;
-      } else {
-        raw[px] = 0x17;
-        raw[px + 1] = 0x1b;
-        raw[px + 2] = 0x26;
-        raw[px + 3] = 0xff;
+      if (aAcc > 0) {
+        raw[px] = Math.round(rAcc / aAcc);
+        raw[px + 1] = Math.round(gAcc / aAcc);
+        raw[px + 2] = Math.round(bAcc / aAcc);
+        raw[px + 3] = Math.round(clamp(aAcc * invSub2) * 255);
       }
     }
   }
@@ -220,6 +298,7 @@ async function main() {
   }
 
   builder.addExchange(`${origin}/blox/icon.png`, 200, responseHeaders("image/png"), makePngIcon(192));
+  builder.addExchange(`${origin}/blox/icon-512.png`, 200, responseHeaders("image/png"), makePngIcon(512));
 
   const updateManifestUrl =
     process.env.IWA_UPDATE_MANIFEST_URL ||
@@ -234,9 +313,13 @@ async function main() {
     start_url: "/blox/",
     scope: "/",
     display: "standalone",
-    background_color: "#18191c",
-    theme_color: "#335fff",
-    icons: [{ src: "/blox/icon.png", sizes: "192x192", type: "image/png" }],
+    background_color: "#090d1b",
+    theme_color: "#3d7bff",
+    icons: [
+      { src: "/blox/icon.svg", sizes: "any", type: "image/svg+xml" },
+      { src: "/blox/icon.png", sizes: "192x192", type: "image/png" },
+      { src: "/blox/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
     permissions_policy: {
       "cross-origin-isolated": ["self"],
       "direct-sockets": ["self"],

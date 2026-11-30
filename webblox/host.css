@@ -1,65 +1,127 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
-  --bg-base: #0d1017;
-  --glass: rgba(22, 26, 38, 0.62);
-  --glass-strong: rgba(24, 28, 42, 0.78);
+  --bg-base: #0a0d16;
+  --glass: rgba(18, 22, 34, 0.70);
+  --glass-strong: rgba(20, 24, 38, 0.86);
   --glass-border: rgba(255, 255, 255, 0.12);
   --glass-hover: rgba(255, 255, 255, 0.08);
+  --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.14);
   --accent: #3d7bff;
-  --accent-hi: #5c91ff;
+  --accent-hi: #6096ff;
   --ok: #3ccb8b;
   --warn: #f5b942;
   --bad: #ff6b74;
   --ink: #f3f6fc;
-  --muted: #a6b0c3;
+  --muted: #a6b2c9;
 }
+
+/* Space Theme — Cosmic indigo glass + starlight rim */
 body[data-theme="space"] {
-  --bg-base: #040611;
-  --glass: rgba(12, 16, 36, 0.56);
-  --glass-strong: rgba(14, 18, 42, 0.78);
-  --accent: #6c7dff;
-  --accent-hi: #8c9aff;
+  --bg-base: #030510;
+  --glass: rgba(12, 17, 42, 0.56);
+  --glass-strong: rgba(14, 19, 48, 0.82);
+  --glass-border: rgba(154, 176, 255, 0.22);
+  --glass-rim: inset 0 1px 0 rgba(186, 206, 255, 0.24), 0 0 28px rgba(72, 102, 255, 0.12);
+  --accent: #687eff;
+  --accent-hi: #8fa2ff;
 }
+body[data-theme="space"] .nav-tab.is-active {
+  background: linear-gradient(135deg, rgba(104, 126, 255, 0.34), rgba(64, 172, 255, 0.22));
+  border-color: rgba(152, 178, 255, 0.42);
+  box-shadow: 0 2px 14px rgba(104, 126, 255, 0.28);
+}
+body[data-theme="space"] .launcher-games button:hover,
+body[data-theme="space"] .friend-card:hover {
+  border-color: rgba(154, 180, 255, 0.36);
+  box-shadow: 0 8px 24px rgba(32, 56, 165, 0.28);
+}
+
+/* Aurora Theme — Polar jade glass + bioluminescent mint bevel */
 body[data-theme="aurora"] {
-  --bg-base: #041114;
-  --glass: rgba(10, 26, 34, 0.54);
-  --glass-strong: rgba(10, 28, 38, 0.76);
+  --bg-base: #030f14;
+  --glass: rgba(7, 25, 32, 0.54);
+  --glass-strong: rgba(8, 29, 38, 0.82);
+  --glass-border: rgba(86, 245, 196, 0.22);
+  --glass-rim: inset 0 1px 0 rgba(126, 255, 218, 0.24), 0 0 28px rgba(24, 212, 156, 0.10);
   --accent: #18d49c;
-  --accent-hi: #34ebaf;
+  --accent-hi: #42ebb8;
 }
+body[data-theme="aurora"] .nav-tab.is-active {
+  background: linear-gradient(135deg, rgba(24, 212, 156, 0.28), rgba(40, 208, 255, 0.20));
+  border-color: rgba(94, 255, 206, 0.42);
+  box-shadow: 0 2px 14px rgba(24, 212, 156, 0.24);
+}
+body[data-theme="aurora"] .account-btn.primary,
+body[data-theme="aurora"] .search-card button,
+body[data-theme="aurora"] .renderer-switch label:has(input:checked),
+body[data-theme="aurora"] .renderer-switch label.is-checked {
+  color: #042219;
+}
+body[data-theme="aurora"] .launcher-games button:hover,
+body[data-theme="aurora"] .friend-card:hover {
+  border-color: rgba(96, 250, 204, 0.36);
+  box-shadow: 0 8px 24px rgba(10, 128, 98, 0.26);
+}
+
+/* Dark Theme — Sleek Obsidian Carbon with subtle ambient cobalt depth */
+body[data-theme="dark"] {
+  --bg-base: #090b12;
+  --glass: rgba(17, 21, 32, 0.88);
+  --glass-strong: rgba(20, 25, 38, 0.94);
+  --glass-border: rgba(255, 255, 255, 0.10);
+  --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --accent: #3d7bff;
+  --accent-hi: #6096ff;
+  background-color: #090b12;
+  background-image:
+    radial-gradient(ellipse 78% 42% at 50% -6%, rgba(61, 123, 255, 0.18), transparent 70%),
+    radial-gradient(circle at 85% 90%, rgba(56, 189, 248, 0.08), transparent 55%);
+  background-attachment: fixed;
+}
+
+/* Frutiger Aero Theme — Windows Vista / 7 Glossy Glasscraft */
 body[data-theme="aero"] {
   --bg-base: #137bd6;
-  --glass: rgba(226, 246, 255, 0.46);
-  --glass-strong: rgba(235, 250, 255, 0.78);
-  --glass-border: rgba(255, 255, 255, 0.72);
-  --glass-hover: rgba(255, 255, 255, 0.45);
+  --glass: rgba(226, 246, 255, 0.48);
+  --glass-strong: rgba(235, 250, 255, 0.84);
+  --glass-border: rgba(255, 255, 255, 0.78);
+  --glass-hover: rgba(255, 255, 255, 0.50);
+  --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 0 0 1px rgba(255, 255, 255, 0.45);
   --accent: #0f82e6;
   --accent-hi: #2ca8ff;
   --ok: #17b849;
   --warn: #e29b00;
   --bad: #dc3545;
-  --ink: #0a223b;
-  --muted: #204a70;
+  --ink: #07203a;
+  --muted: #1e4b73;
   font-family: "Segoe UI", "Calibri", ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
-
-/* Windows Vista / 7 Frutiger Aero Glasscraft */
 body[data-theme="aero"] .glass-card {
   position: relative;
+  overflow: hidden;
   background:
-    linear-gradient(162deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.16) 44%, rgba(190, 234, 255, 0.18) 45%, rgba(215, 245, 255, 0.40) 100%);
-  border: 1px solid rgba(18, 72, 128, 0.34);
+    linear-gradient(164deg, rgba(255, 255, 255, 0.60) 0%, rgba(255, 255, 255, 0.18) 44%, rgba(190, 234, 255, 0.22) 45%, rgba(218, 246, 255, 0.46) 100%);
+  border: 1px solid rgba(16, 70, 126, 0.36);
   border-radius: 16px;
   backdrop-filter: blur(22px) saturate(195%) brightness(1.06);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.94),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
     inset 0 0 0 1px rgba(255, 255, 255, 0.45),
     0 14px 36px rgba(6, 46, 94, 0.26);
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
 }
+body[data-theme="aero"] .glass-card::before {
+  content: "";
+  position: absolute;
+  inset: -40% -20% auto;
+  height: 75%;
+  pointer-events: none;
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0) 58%);
+  transform: rotate(-4deg);
+}
 body[data-theme="aero"] .topbar {
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.74) 0%, rgba(220, 244, 255, 0.50) 48%, rgba(184, 228, 252, 0.46) 50%, rgba(222, 246, 255, 0.64) 100%);
+    linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(220, 244, 255, 0.56) 48%, rgba(184, 228, 252, 0.50) 50%, rgba(222, 246, 255, 0.68) 100%);
 }
 body[data-theme="aero"] .brand-badge {
   background: linear-gradient(180deg, #86dcff 0%, #2b9bf4 49%, #0e72cc 51%, #38b2ff 100%);
@@ -67,11 +129,11 @@ body[data-theme="aero"] .brand-badge {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88), 0 4px 14px rgba(15, 118, 218, 0.42);
 }
 body[data-theme="aero"] .nav-tab {
-  color: #163d61;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+  color: #123c62;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.72);
 }
 body[data-theme="aero"] .nav-tab:hover {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(205, 238, 255, 0.52));
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.76), rgba(205, 238, 255, 0.56));
   color: #06213c;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 8px rgba(14, 78, 138, 0.16);
 }
@@ -83,15 +145,16 @@ body[data-theme="aero"] .nav-tab.is-active {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 3px 10px rgba(15, 118, 218, 0.34);
 }
 body[data-theme="aero"] .account-pill {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.75), rgba(212, 240, 255, 0.55));
-  border: 1px solid rgba(20, 78, 134, 0.3);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(212, 240, 255, 0.58));
+  border: 1px solid rgba(20, 78, 134, 0.32);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92);
 }
 body[data-theme="aero"] .account-btn,
 body[data-theme="aero"] .ghost-btn,
 body[data-theme="aero"] .renderer-switch label,
-body[data-theme="aero"] .cache-clear {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(232, 245, 255, 0.68) 49%, rgba(204, 232, 250, 0.65) 51%, rgba(234, 248, 255, 0.82) 100%);
+body[data-theme="aero"] .cache-clear,
+body[data-theme="aero"] .theme-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(232, 245, 255, 0.72) 49%, rgba(204, 232, 250, 0.68) 51%, rgba(234, 248, 255, 0.84) 100%);
   border: 1px solid rgba(18, 72, 128, 0.34);
   color: #0b2945;
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
@@ -99,13 +162,17 @@ body[data-theme="aero"] .cache-clear {
 }
 body[data-theme="aero"] .account-btn:hover,
 body[data-theme="aero"] .ghost-btn:hover,
-body[data-theme="aero"] .renderer-switch label:hover {
+body[data-theme="aero"] .renderer-switch label:hover,
+body[data-theme="aero"] .theme-card:hover {
   background: linear-gradient(180deg, #ffffff 0%, #dff3ff 49%, #bce5ff 51%, #e5f6ff 100%);
   border-color: rgba(15, 118, 218, 0.55);
 }
 body[data-theme="aero"] .account-btn.primary,
 body[data-theme="aero"] .search-card button,
+body[data-theme="aero"] .renderer-switch label:has(input:checked),
 body[data-theme="aero"] .renderer-switch label.is-checked,
+body[data-theme="aero"] .theme-card:has(input:checked),
+body[data-theme="aero"] .theme-card.is-checked,
 body[data-theme="aero"] .session button:not(.secondary) {
   background: linear-gradient(180deg, #8ee0ff 0%, #37a6f7 48%, #0d74d2 52%, #299ff6 100%);
   border: 1px solid rgba(8, 62, 120, 0.55);
@@ -125,37 +192,31 @@ body[data-theme="aero"] .game-play-badge {
   text-shadow: 0 -1px 0 rgba(0, 66, 16, 0.45);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 4px 12px rgba(21, 153, 41, 0.35);
 }
-body[data-theme="aero"] .search-card input,
+body[data-theme="aero"] .search-input-wrap,
 body[data-theme="aero"] .session input {
-  background: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.82);
   border: 1px solid rgba(18, 72, 128, 0.34);
   color: #092138;
   box-shadow: inset 0 2px 4px rgba(12, 54, 100, 0.12), 0 1px 0 rgba(255, 255, 255, 0.75);
 }
+body[data-theme="aero"] .search-card input { color: #092138; }
 body[data-theme="aero"] .search-card input::placeholder,
-body[data-theme="aero"] .session input::placeholder {
-  color: #466f94;
-}
+body[data-theme="aero"] .session input::placeholder { color: #466f94; }
 body[data-theme="aero"] .launcher-games button,
 body[data-theme="aero"] .friend-card,
 body[data-theme="aero"] .setting-row {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.62) 0%, rgba(224, 245, 255, 0.40) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.75);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.66) 0%, rgba(224, 245, 255, 0.44) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.78);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 4px 14px rgba(10, 56, 106, 0.12);
 }
 body[data-theme="aero"] .launcher-games button:hover,
 body[data-theme="aero"] .friend-card:hover {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(222, 246, 255, 0.68) 100%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(222, 246, 255, 0.72) 100%);
   border-color: rgba(15, 130, 230, 0.55);
   box-shadow: inset 0 1px 0 #ffffff, 0 8px 22px rgba(12, 92, 178, 0.22);
 }
-body[data-theme="aero"] .friend-dot {
-  border-color: #e6f6ff;
-}
-body[data-theme="aero"] .friend-presence[data-state="ingame"] {
-  color: #0d8534;
-  font-weight: 700;
-}
+body[data-theme="aero"] .friend-dot { border-color: #e6f6ff; }
+body[data-theme="aero"] .friend-presence[data-state="ingame"] { color: #0d8534; font-weight: 700; }
 body[data-theme="aero"] .toggle-track {
   background: linear-gradient(180deg, rgba(160, 194, 224, 0.75), rgba(215, 236, 252, 0.9));
   border-color: rgba(18, 72, 128, 0.35);
@@ -173,9 +234,7 @@ body[data-theme="aero"] .session .session-tabs {
   background: rgba(16, 78, 138, 0.12);
   border-color: rgba(18, 72, 128, 0.22);
 }
-body[data-theme="aero"] .session .session-tab {
-  color: #1c4469;
-}
+body[data-theme="aero"] .session .session-tab { color: #1c4469; }
 body[data-theme="aero"] .session .session-tab.is-active {
   background: linear-gradient(180deg, #88dcff 0%, #37a5f5 48%, #0f76d4 52%, #2b9ef5 100%);
   color: #ffffff;
@@ -195,6 +254,11 @@ html, body {
   width: 100%; height: 100%; overflow: hidden;
   background: var(--bg-base); color: var(--ink);
   font: 15px/1.45 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.ui-icon {
+  width: 16px; height: 16px; flex: none;
+  display: inline-block; vertical-align: middle;
 }
 
 /* Off-screen: the engine focuses these to get IME and mobile keyboard input. */
@@ -293,10 +357,12 @@ html, body {
 }
 #loading-cancel {
   position: absolute; top: 18px; right: 18px; z-index: 2; width: 40px; height: 40px;
+  display: grid; place-items: center;
   border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 50%;
   background: rgba(18, 20, 24, 0.65); backdrop-filter: blur(12px);
-  color: #fff; font-size: 22px; line-height: 1; cursor: pointer; transition: background 0.15s;
+  color: #fff; cursor: pointer; transition: background 0.15s;
 }
+#loading-cancel .ui-icon { width: 18px; height: 18px; }
 #loading-cancel:hover { background: rgba(255, 255, 255, 0.16); }
 #loading-overlay.loading-failed #loading-cancel { display: none; }
 
@@ -370,7 +436,8 @@ body.launcher-open { overflow-y: auto; overflow-x: hidden; }
 .glass-card {
   padding: 18px 20px; border: 1px solid var(--glass-border); border-radius: 18px;
   background: var(--glass); backdrop-filter: blur(22px) saturate(165%);
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+  box-shadow: var(--glass-rim), 0 14px 36px rgba(0, 0, 0, 0.28);
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
 }
 
 .topbar {
@@ -381,17 +448,19 @@ body.launcher-open { overflow-y: auto; overflow-x: hidden; }
 .topbar-left { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
 .brand-row { display: flex; align-items: center; gap: 10px; }
 .brand-badge {
-  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px;
+  display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px;
+  overflow: hidden;
   background: linear-gradient(135deg, var(--accent), var(--accent-hi)); color: #fff;
   box-shadow: 0 4px 14px rgba(51, 95, 255, 0.35);
 }
+.brand-logo { width: 100%; height: 100%; display: block; object-fit: cover; }
 .brand-title { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
 .nav-tabs { display: flex; align-items: center; gap: 6px; }
 .nav-tab {
   display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px;
   border: 1px solid transparent; border-radius: 999px;
   background: transparent; color: var(--muted); font: inherit; font-size: 13px; font-weight: 600;
-  cursor: pointer; transition: background 0.15s, color 0.15s, border-color 0.15s;
+  cursor: pointer; transition: background 0.15s, color 0.15s, border-color 0.15s, box-shadow 0.15s;
 }
 .nav-tab:hover { background: rgba(255, 255, 255, 0.08); color: var(--ink); }
 .nav-tab.is-active {
@@ -400,7 +469,7 @@ body.launcher-open { overflow-y: auto; overflow-x: hidden; }
 
 .account-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .account-pill {
-  display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px 4px 5px;
+  display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 6px;
   border: 1px solid var(--glass-border); border-radius: 999px; background: rgba(255, 255, 255, 0.06);
 }
 .account-avatar {
@@ -410,9 +479,10 @@ body.launcher-open { overflow-y: auto; overflow-x: hidden; }
 .account-avatar[hidden] { display: none; }
 .account-label { color: var(--ink); font-size: 13px; font-weight: 600; }
 .account-btn, .ghost-btn {
+  display: inline-flex; align-items: center; gap: 6px;
   padding: 7px 14px; border: 1px solid var(--glass-border); border-radius: 10px;
   background: rgba(255, 255, 255, 0.08); color: var(--ink); font: inherit; font-size: 13px; font-weight: 600;
-  cursor: pointer; transition: background 0.15s, transform 0.15s;
+  cursor: pointer; transition: background 0.15s, transform 0.15s, border-color 0.15s;
 }
 .account-btn:hover, .ghost-btn:hover { background: rgba(255, 255, 255, 0.15); }
 .account-btn.primary { border-color: transparent; background: var(--accent); color: #fff; }
@@ -421,16 +491,25 @@ body.launcher-open { overflow-y: auto; overflow-x: hidden; }
 .tab-panel { display: grid; gap: 18px; }
 .tab-panel[hidden] { display: none; }
 
-.search-card form { display: flex; gap: 10px; }
-.search-card input {
-  flex: 1; min-width: 0; padding: 11px 16px; border: 1px solid var(--glass-border); border-radius: 999px;
-  background: rgba(8, 10, 18, 0.48); color: var(--ink); font: inherit; outline: none;
-  transition: border-color 0.15s, background 0.15s;
+.search-card form { display: flex; gap: 10px; align-items: center; }
+.search-input-wrap {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px;
+  padding: 0 16px; border: 1px solid var(--glass-border); border-radius: 999px;
+  background: rgba(8, 10, 18, 0.48); color: var(--muted);
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
 }
-.search-card input:focus { border-color: var(--accent); background: rgba(8, 10, 18, 0.68); }
+.search-input-wrap:focus-within {
+  border-color: var(--accent); background: rgba(8, 10, 18, 0.68); color: var(--accent-hi);
+}
+.search-card input {
+  flex: 1; min-width: 0; padding: 11px 0; border: 0;
+  background: transparent; color: var(--ink); font: inherit; outline: none;
+}
 .search-card button {
+  display: inline-flex; align-items: center; gap: 7px;
   padding: 11px 22px; border: 0; border-radius: 999px;
   background: var(--accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer;
+  transition: background 0.15s, transform 0.15s;
 }
 .search-card button:hover { background: var(--accent-hi); }
 
@@ -445,7 +524,7 @@ body.launcher-open { overflow-y: auto; overflow-x: hidden; }
   position: relative; display: grid; gap: 7px; width: 100%; padding: 9px;
   border: 1px solid transparent; border-radius: 14px;
   background: rgba(255, 255, 255, 0.04); color: inherit; font: inherit; text-align: left; cursor: pointer;
-  transition: transform 0.16s, background 0.16s, border-color 0.16s;
+  transition: transform 0.16s, background 0.16s, border-color 0.16s, box-shadow 0.16s;
 }
 .launcher-games button:hover, .launcher-games button:focus-visible {
   transform: translateY(-3px); background: rgba(255, 255, 255, 0.1); border-color: var(--glass-border);
@@ -461,17 +540,22 @@ body.launcher-open { overflow-y: auto; overflow-x: hidden; }
 .game-play-badge {
   position: absolute; right: 8px; bottom: 8px; width: 32px; height: 32px;
   display: grid; place-items: center; border-radius: 50%;
-  background: var(--ok); color: #052014; font-size: 13px; font-weight: 800;
+  background: var(--ok); color: #052014;
   opacity: 0; transform: translateY(4px); transition: opacity 0.16s, transform 0.16s;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
 }
+.game-play-badge .ui-icon { width: 15px; height: 15px; margin-left: 1px; }
 .launcher-games button:hover .game-play-badge { opacity: 1; transform: translateY(0); }
 .launcher-games .name { overflow: hidden; font-weight: 700; font-size: 14px; text-overflow: ellipsis; white-space: nowrap; }
 .launcher-games .meta { overflow: hidden; color: var(--muted); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
 
 /* Friends panel */
 .section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
-.section-head h2 { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
+.section-head h2, .settings-group-title {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 16px; font-weight: 800; letter-spacing: -0.01em;
+}
+.section-head h2 .ui-icon, .settings-group-title .ui-icon { color: var(--accent-hi); width: 18px; height: 18px; }
 .friends-status { color: var(--muted); font-size: 13px; }
 .friends-list {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px;
@@ -481,7 +565,7 @@ body.launcher-open { overflow-y: auto; overflow-x: hidden; }
 .friend-card {
   display: flex; align-items: center; gap: 10px; padding: 10px 12px;
   border: 1px solid var(--glass-border); border-radius: 14px;
-  background: rgba(255, 255, 255, 0.045); transition: background 0.15s;
+  background: rgba(255, 255, 255, 0.045); transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
 }
 .friend-card:hover { background: rgba(255, 255, 255, 0.08); }
 .friend-avatar-wrap { position: relative; flex: none; width: 44px; height: 44px; }
@@ -498,31 +582,94 @@ body.launcher-open { overflow-y: auto; overflow-x: hidden; }
 .friend-presence { font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .friend-presence[data-state="ingame"] { color: var(--ok); }
 .friend-join {
-  flex: none; padding: 7px 13px; border: 0; border-radius: 10px;
+  flex: none; display: inline-flex; align-items: center; gap: 5px;
+  padding: 7px 13px; border: 0; border-radius: 10px;
   background: var(--ok); color: #052014; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer;
 }
 .friend-join:hover { filter: brightness(1.08); }
 
-/* Roblox Settings Page */
+/* Settings Page + Theme Visual Cards */
 .settings-section { display: grid; gap: 16px; }
 .settings-group { display: grid; gap: 12px; }
-.settings-group-title { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
 .setting-row {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
   padding: 12px 14px; border: 1px solid var(--glass-border); border-radius: 14px;
   background: rgba(255, 255, 255, 0.035);
 }
 .setting-meta { display: grid; gap: 2px; max-width: 460px; }
-.setting-title { font-size: 14px; font-weight: 700; }
+.setting-title {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 14px; font-weight: 700;
+}
+.setting-title .ui-icon { width: 15px; height: 15px; color: var(--accent-hi); }
 .setting-desc { font-size: 12px; color: var(--muted); line-height: 1.4; }
+
+.theme-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(125px, 1fr)); gap: 10px; width: 100%; border: 0;
+}
+@media (max-width: 720px) {
+  .theme-grid { grid-template-columns: repeat(2, 1fr); }
+}
+.theme-card {
+  position: relative; display: grid; gap: 8px; padding: 8px;
+  border: 1px solid var(--glass-border); border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04); cursor: pointer; user-select: none;
+  transition: transform 0.15s, border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+.theme-card input { position: absolute; opacity: 0; pointer-events: none; }
+.theme-card:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.08); }
+.theme-card:has(input:checked),
+.theme-card.is-checked {
+  border-color: var(--accent-hi);
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 42%, transparent);
+}
+.theme-swatch {
+  position: relative; height: 48px; border-radius: 9px; overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.theme-swatch[data-swatch="space"] {
+  background:
+    radial-gradient(circle at 76% 32%, #9dc8ff 0%, #486dff 14%, transparent 32%),
+    radial-gradient(circle at 26% 65%, rgba(128, 86, 255, 0.55), transparent 52%),
+    linear-gradient(155deg, #131c48, #030510);
+}
+.theme-swatch[data-swatch="aurora"] {
+  background:
+    linear-gradient(135deg, rgba(24, 245, 168, 0.55) 10%, rgba(44, 210, 255, 0.35) 55%, rgba(142, 86, 255, 0.4) 90%),
+    linear-gradient(180deg, #020814 0%, #05232b 100%);
+}
+.theme-swatch[data-swatch="aero"] {
+  background:
+    radial-gradient(circle at 78% 22%, rgba(255, 255, 255, 0.92), rgba(140, 232, 255, 0.4) 36%, transparent 62%),
+    linear-gradient(180deg, #0b64ca 0%, #3dc6f7 62%, #5ce052 65%, #168c3b 100%);
+}
+.theme-swatch[data-swatch="dark"] {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(61, 123, 255, 0.28), transparent 65%),
+    linear-gradient(160deg, #161b2a 0%, #090b12 100%);
+}
+.theme-label {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  font-size: 13px; font-weight: 700; padding: 0 2px;
+}
+.theme-label-left { display: inline-flex; align-items: center; gap: 6px; }
+.theme-check { opacity: 0; transition: opacity 0.15s; color: var(--accent-hi); }
+.theme-card:has(input:checked) .theme-check,
+.theme-card.is-checked .theme-check { opacity: 1; }
+
 .renderer-switch { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; border: 0; }
 .renderer-switch label {
-  display: inline-flex; align-items: center; padding: 6px 13px; border: 1px solid var(--glass-border); border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 13px; border: 1px solid var(--glass-border); border-radius: 999px;
   background: rgba(255, 255, 255, 0.05); font-size: 13px; cursor: pointer; user-select: none;
-  transition: background 0.15s, border-color 0.15s;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
 }
 .renderer-switch input { position: absolute; opacity: 0; pointer-events: none; }
-.renderer-switch label.is-checked { border-color: transparent; background: var(--accent); color: #fff; font-weight: 700; }
+.renderer-switch label:has(input:checked),
+.renderer-switch label.is-checked {
+  border-color: transparent; background: var(--accent); color: #fff; font-weight: 700;
+}
 .renderer-switch label:has(input:focus-visible) { outline: 2px solid var(--accent-hi); outline-offset: 2px; }
 .renderer-hint { color: var(--muted); font-size: 12px; }
 
@@ -570,6 +717,7 @@ body.launcher-open { overflow-y: auto; overflow-x: hidden; }
 .cache-line { margin-top: 8px; color: var(--muted); font-size: 13px; line-height: 1.45; }
 .cache-line[hidden] { display: none; }
 .cache-clear {
+  display: inline-flex; align-items: center; gap: 5px;
   margin-left: 6px; padding: 3px 10px; border: 1px solid var(--glass-border); border-radius: 999px;
   background: rgba(255, 255, 255, 0.08); color: var(--ink); font: inherit; cursor: pointer;
 }
@@ -577,11 +725,12 @@ body.launcher-open { overflow-y: auto; overflow-x: hidden; }
 
 /* Engine downloader in the launcher */
 .downloader { display: grid; gap: 8px; }
-.downloader h2 { font-size: 15px; }
+.downloader h2 { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; }
 .downloader-text { color: var(--muted); font-size: 13px; line-height: 1.45; }
 .downloader-bar { width: 100%; height: 8px; accent-color: var(--accent); }
 .downloader-bar[hidden], .downloader-button[hidden] { display: none; }
 .downloader-button {
+  display: inline-flex; align-items: center; gap: 6px;
   justify-self: start; padding: 8px 16px; border: 0; border-radius: 10px; background: var(--accent); color: #fff; font: inherit; font-weight: 600; cursor: pointer;
 }
 

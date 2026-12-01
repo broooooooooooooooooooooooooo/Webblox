@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Webblox</title>
+    <link rel="icon" type="image/svg+xml" href="/blox/icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --graphite: #171b26;
+        --panel: #20263a;
+        --line: #323a52;
+        --ink: #eef1f7;
+        --muted: #9aa3b8;
+        --cobalt: #3d7bff;
+        --cobalt-hi: #5b90ff;
+        --ok: #3ccb8b;
+        --bad: #ff7a80;
+        color-scheme: dark;
+        font: 15px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--graphite);
+        color: var(--ink);
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; height: 100vh; height: 100dvh; display: grid; grid-template-rows: auto auto 1fr auto; }
+      a { color: inherit; }
+      :focus-visible { outline: 2px solid var(--cobalt-hi); outline-offset: 2px; }
+
+      .bar {
+        display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px;
+        padding: 10px 16px; background: var(--panel); border-bottom: 1px solid var(--line);
+      }
+      .brand {
+        font: 800 22px/1 "Bricolage Grotesque", system-ui, sans-serif; letter-spacing: -0.02em;
+        text-decoration: none; display: flex; align-items: center; gap: 8px;
+      }
+      .brand svg, .brand img { width: 28px; height: 28px; display: block; border-radius: 7px; }
+      .address { display: flex; gap: 6px; min-width: 0; }
+      .nav {
+        width: 38px; flex: none; border: 0; border-radius: 10px; background: transparent; color: var(--muted);
+        display: grid; place-items: center; cursor: pointer;
+      }
+      .nav svg { width: 18px; height: 18px; }
+      .nav:hover { background: var(--line); color: var(--ink); }
+      .url {
+        flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px;
+        padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--graphite);
+      }
+      .url:focus-within { border-color: var(--cobalt); }
+      .url svg { width: 14px; height: 14px; flex: none; color: var(--ok); }
+      .url input { flex: 1; min-width: 0; height: 38px; border: 0; background: none; color: var(--ink); font: inherit; outline: none; }
+      .play {
+        display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 10px;
+        background: var(--cobalt); color: #fff; font-weight: 650; text-decoration: none; white-space: nowrap;
+      }
+      .play:hover { background: var(--cobalt-hi); }
+
+      .guide { display: flex; align-items: center; gap: 18px; padding: 8px 16px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+      .guide ol { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; padding: 0; list-style: none; counter-reset: step; flex: 1; }
+      .guide li { counter-increment: step; display: flex; align-items: center; gap: 8px; }
+      .guide li::before {
+        content: counter(step); display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%;
+        background: var(--line); color: var(--ink); font-size: 11px; font-weight: 700;
+      }
+      .guide b { color: var(--ink); font-weight: 600; }
+      .status { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+      .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+      .status[data-state="ok"]::before { background: var(--ok); }
+      .status[data-state="error"] { color: var(--bad); }
+      .status[data-state="error"]::before { background: var(--bad); }
+
+      .parked { display: grid; place-content: center; justify-items: center; gap: 14px; padding: 24px; text-align: center; color: var(--muted); }
+      .parked[hidden] { display: none; }
+      .parked p { max-width: 46ch; margin: 0; }
+      .parked button { padding: 10px 18px; border: 0; border-radius: 10px; background: var(--cobalt); color: #fff; font: inherit; font-weight: 650; cursor: pointer; }
+      .parked button:hover { background: var(--cobalt-hi); }
+      iframe[hidden] { display: none; }
+      iframe { display: block; width: 100%; height: 100%; border: 0; background: #fff; }
+      .compat { position: fixed; left: 50%; bottom: 40px; z-index: 5; transform: translateX(-50%); width: min(94vw, 620px); margin: 0; padding: 12px 14px; border: 1px solid #6b5a1f; border-radius: 10px; background: #2b2615; color: #f6e7b0; font-size: 14px; line-height: 1.45; }
+      .compat[hidden] { display: none; }
+      footer { padding: 6px 16px; color: var(--muted); font-size: 11px; border-top: 1px solid var(--line); }
+
+      @media (max-width: 760px) {
+        .bar { grid-template-columns: 1fr auto; }
+        .address { grid-column: 1 / -1; grid-row: 2; }
+        .guide { flex-direction: column; align-items: flex-start; gap: 6px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="bar">
+      <a class="brand" href="/" aria-label="Webblox, inicio">
+        <img src="/blox/icon.svg" alt="" width="28" height="28" />
+        Webblox
+      </a>
+      <form class="address" id="addressForm">
+        <button class="nav" type="button" id="homeButton" title="Inicio de Roblox" aria-label="Inicio de Roblox">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="/blox/icons.svg#home"></use></svg>
+        </button>
+        <button class="nav" type="button" id="reloadButton" title="Recargar" aria-label="Recargar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="/blox/icons.svg#refresh"></use></svg>
+        </button>
+        <label class="url">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 7V5a4 4 0 1 1 8 0v2h1v8H3V7h1Zm2 0h4V5a2 2 0 1 0-4 0v2Z"/></svg>
+          <input id="urlInput" type="text" inputmode="url" spellcheck="false" aria-label="Dirección de Roblox" value="https://www.roblox.com/login" />
+        </label>
+      </form>
+      <a class="play" href="/blox/" target="_blank" rel="noopener">Jugar en Webblox</a>
+    </header>
+    <div class="guide">
+      <ol aria-label="Cómo empezar">
+        <li><span>Inicia sesión con <b>Other sign-in options → Email a code</b></span></li>
+        <li><span>Si pide verificación, elige <b>More options → Email</b></span></li>
+        <li><span>Pulsa <b>Jugar en Webblox</b>: usa esta sesión sola</span></li>
+      </ol>
+      <span class="status" id="status" role="status" aria-live="polite">Preparando Roblox…</span>
+    </div>
+    <div class="parked" id="parked" hidden>
+      <p>El juego está abierto en otra ventana. Hemos cerrado la web de Roblox aquí para que el juego tenga más memoria.</p>
+      <button type="button" id="unpark">Volver a Roblox</button>
+    </div>
+    <iframe id="browserFrame" title="Roblox" allow="autoplay; fullscreen; gamepad; clipboard-read; clipboard-write"></iframe>
+    <footer>
+      Funciona con Scramjet 2 (<a href="https://github.com/MercuryWorkshop/scramjet">código fuente</a>, licencia
+      <a href="/licenses/AGPL-3.0-Scramjet.txt">AGPL-3.0</a>). Plantilla de <a href="https://github.com/x8rr/scramjet-templates">x8rr</a>.
+    </footer>
+
+    <p class="compat" id="compat" role="alert" hidden></p>
+    <!-- Any Chrome understands this: says plainly when the browser is too old to
+         play, before the scripts below (which need a recent one) can fail. -->
+    <script src="/compat.js"></script>
+    <script src="/scramjet/scramjet.js"></script>
+    <script src="/controller/controller.api.js"></script>
+    <script src="/epoxy/index.js"></script>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

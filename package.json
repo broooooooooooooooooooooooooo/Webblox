@@ -8,6 +8,7 @@
     "fetch:webblox": "node scripts/fetch-webblox.mjs",
     "build:proxy": "bun build integrations/scramjet/plugin.ts --target browser --format esm --outfile proxy/launch-plugin.mjs && bun run scripts/copy-scramjet-assets.mjs && bun run scripts/precompress.mjs",
     "build:swbn": "bun swbn/build-swbn.mjs",
+    "unpack:swbn": "bun swbn/unpack-swbn.mjs",
     "test": "bun test",
     "typecheck": "tsc"
   },

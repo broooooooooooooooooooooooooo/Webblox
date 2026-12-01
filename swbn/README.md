@@ -12,9 +12,7 @@
 
 ## Qué incluye esta carpeta
 
-- [`build-swbn.mjs`](https://github.com/broooooooooooooooooooooooooo/Webblox/blob/main/swbn/build-swbn.mjs): script que empaqueta `proxy/`, `webblox/`, `epoxy-transport` y el motor de Roblox (`vendor/webblox/engine/`) en `swbn/dist/webblox.swbn` firmado siempre con la misma clave Ed25519 (la llave privada `.pem` nunca se sube al repo; está en `.gitignore` y en el secreto `IWA_SIGNING_KEY` de GitHub Actions).
-- [`unpack-swbn.mjs`](https://github.com/broooooooooooooooooooooooooo/Webblox/blob/main/swbn/unpack-swbn.mjs): script para desempaquetar un `.swbn` en `swbn/unpacked/` (`bun run unpack:swbn [ruta/al/archivo.swbn]`).
-- [`unpacked/`](https://github.com/broooooooooooooooooooooooooo/Webblox/tree/main/swbn/unpacked): contenido desempaquetado de la última release `webblox.swbn` (sin claves privadas).
+- [`build-swbn.mjs`](https://github.com/broooooooooooooooooooooooooo/Webblox/blob/main/swbn/build-swbn.mjs): script que empaqueta `proxy/`, `webblox/`, `epoxy-transport` y el motor de Roblox (`vendor/webblox/engine/`) en `swbn/dist/webblox.swbn` firmado siempre con la misma clave Ed25519.
 - [`update-manifest.json`](https://github.com/broooooooooooooooooooooooooo/Webblox/blob/main/swbn/update-manifest.json): manifiesto de actualizaciones automáticas de Chrome IWA (se actualiza solo en cada release de GitHub Actions).
 - Conexión directa mediante **Direct Sockets (`TCPSocket`)** en [`webblox/direct-wisp.js`](https://github.com/broooooooooooooooooooooooooo/Webblox/blob/main/webblox/direct-wisp.js) (**sin servidor Wisp ni backend externo**).
 - Inicio de sesión integrado con **Quick Login** (código rápido) o pegando `.ROBLOSECURITY`.

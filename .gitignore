@@ -10,3 +10,4 @@ proxy/controller/
 # Standalone .swbn Isolated Web App output & local signing key
 swbn/dist/
 swbn/iwa-key.pem
+*.pem

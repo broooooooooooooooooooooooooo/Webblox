@@ -741,3 +741,116 @@ body.launcher-open { overflow-y: auto; overflow-x: hidden; }
   padding: 12px 14px; border: 1px solid #6b5a1f; border-radius: 12px;
   background: rgba(43, 38, 21, 0.85); color: #f6e7b0; font-size: 14px; line-height: 1.45;
 }
+
+/* Roblox Avatar & Account Settings */
+.empty-auth-card { display: grid; justify-items: start; gap: 12px; }
+.user-feedback {
+  padding: 9px 12px; border-radius: 10px; font-size: 13px; font-weight: 600;
+  border: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.06);
+}
+.user-feedback[hidden] { display: none; }
+.user-feedback[data-tone="ok"] { border-color: rgba(60, 203, 139, 0.45); background: rgba(60, 203, 139, 0.14); color: var(--ok); }
+.user-feedback[data-tone="bad"] { border-color: rgba(255, 107, 116, 0.48); background: rgba(255, 107, 116, 0.14); color: var(--bad); }
+
+.avatar-layout {
+  display: grid; grid-template-columns: minmax(280px, 340px) minmax(0, 1fr); gap: 18px; align-items: start;
+}
+@media (max-width: 860px) {
+  .avatar-layout { grid-template-columns: 1fr; }
+}
+.avatar-sidebar { display: grid; gap: 16px; }
+.avatar-preview-card, .avatar-colors-card, .avatar-scales-card, .avatar-wardrobe-card { display: grid; gap: 12px; }
+.avatar-stage {
+  display: grid; place-items: center; aspect-ratio: 1; border-radius: 14px; overflow: hidden;
+  border: 1px solid var(--glass-border);
+  background: radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.12), rgba(8, 12, 24, 0.45));
+}
+.avatar-full-img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.avatar-rig-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+
+.skin-zone-tabs, .wardrobe-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.zone-btn, .wardrobe-tab { padding: 5px 11px; border-radius: 999px; font-size: 12px; }
+.zone-btn.is-active, .wardrobe-tab.is-active {
+  background: var(--accent); border-color: transparent; color: #fff;
+}
+.skin-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(26px, 1fr)); gap: 7px; }
+.skin-swatch {
+  width: 100%; aspect-ratio: 1; border: 2px solid rgba(255, 255, 255, 0.28); border-radius: 8px;
+  cursor: pointer; transition: transform 0.12s, border-color 0.12s;
+}
+.skin-swatch:hover { transform: scale(1.1); border-color: #fff; }
+.skin-custom-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  font-size: 13px; color: var(--muted);
+}
+.skin-custom-input {
+  width: 44px; height: 28px; padding: 0; border: 1px solid var(--glass-border); border-radius: 8px; background: transparent; cursor: pointer;
+}
+
+.scale-sliders { display: grid; gap: 10px; }
+.scale-row { display: grid; gap: 4px; font-size: 13px; }
+.scale-head { display: flex; justify-content: space-between; font-weight: 600; }
+.scale-val { color: var(--muted); font-variant-numeric: tabular-nums; }
+.scale-row input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+
+.wardrobe-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 10px; list-style: none;
+}
+.wardrobe-grid:empty { display: none; }
+.wardrobe-item {
+  display: grid; gap: 6px; width: 100%; padding: 8px;
+  border: 1px solid var(--glass-border); border-radius: 13px;
+  background: rgba(255, 255, 255, 0.04); color: inherit; font: inherit; text-align: left; cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s, background 0.15s;
+}
+.wardrobe-item:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.09); border-color: var(--accent-hi); }
+.wardrobe-item.is-equipped { border-color: var(--ok); background: rgba(60, 203, 139, 0.11); }
+.wardrobe-thumb {
+  position: relative; width: 100%; aspect-ratio: 1; border-radius: 9px; overflow: hidden;
+  background: rgba(255, 255, 255, 0.06);
+}
+.wardrobe-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.equipped-tag {
+  position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--ok); color: #052014;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+.equipped-tag .ui-icon { width: 13px; height: 13px; }
+.wardrobe-name { font-size: 12px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wardrobe-sub { font-size: 11px; color: var(--muted); }
+
+.setting-row-col { flex-direction: column; align-items: stretch; }
+.inline-edit-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.bio-edit-form { display: grid; gap: 8px; width: 100%; }
+.bio-actions { display: flex; justify-content: flex-end; }
+.inline-text-input {
+  padding: 8px 12px; border: 1px solid var(--glass-border); border-radius: 10px;
+  background: rgba(8, 10, 18, 0.48); color: var(--ink); font: inherit; font-size: 13px; outline: none;
+}
+.inline-text-input:focus { border-color: var(--accent); }
+.bio-input { width: 100%; resize: vertical; min-height: 74px; }
+.privacy-rows, .trade-rows { display: grid; gap: 10px; }
+.privacy-select {
+  min-width: 190px; padding: 8px 12px; border: 1px solid var(--glass-border); border-radius: 10px;
+  background: rgba(12, 16, 28, 0.78); color: var(--ink); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+body[data-theme="aero"] .zone-btn.is-active,
+body[data-theme="aero"] .wardrobe-tab.is-active {
+  background: linear-gradient(180deg, #8ee0ff 0%, #37a6f7 48%, #0d74d2 52%, #299ff6 100%);
+  border: 1px solid rgba(8, 62, 120, 0.55);
+  color: #ffffff;
+}
+body[data-theme="aero"] .wardrobe-item {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.70) 0%, rgba(224, 245, 255, 0.48) 100%);
+  border-color: rgba(18, 72, 128, 0.25);
+}
+body[data-theme="aero"] .wardrobe-item.is-equipped {
+  border-color: #17b849;
+  background: linear-gradient(180deg, rgba(226, 255, 232, 0.85), rgba(196, 246, 210, 0.68));
+}
+body[data-theme="aero"] .inline-text-input,
+body[data-theme="aero"] .privacy-select {
+  background: rgba(255, 255, 255, 0.86);
+  border-color: rgba(18, 72, 128, 0.34);
+  color: #092138;
+}

@@ -15,6 +15,7 @@
 
 import { DIRECT_WISP_URL, hasDirectSockets, installDirectWisp } from "./direct-wisp.js";
 import { THEMES, startThemeBackground, stopThemeBackground } from "./themes.js";
+import { initUserSettings } from "./user-settings.js";
 
 const ROOT = new URL("./", import.meta.url);
 const ENGINE_ROOT = new URL("engine", ROOT).href;
@@ -393,19 +394,19 @@ async function sessionAccepted() {
   return (await currentUser()) !== null;
 }
 
-async function robloxPostWithCsrf(url, payload, extraHeaders = []) {
+async function robloxMutationWithCsrf(method, url, payload, extraHeaders = []) {
   const encoded = payload === undefined ? null : new TextEncoder().encode(JSON.stringify(payload)).buffer;
   const baseHeaders = [
     ["accept", "application/json"],
     ["content-type", "application/json"],
     ...extraHeaders,
   ];
-  let result = await upstream({ url, method: "POST", headers: baseHeaders, body: encoded ? encoded.slice(0) : null });
+  let result = await upstream({ url, method, headers: baseHeaders, body: encoded ? encoded.slice(0) : null });
   const csrf = result.headers.find(([k]) => k.toLowerCase() === "x-csrf-token")?.[1];
   if (result.status === 403 && csrf) {
     result = await upstream({
       url,
-      method: "POST",
+      method,
       headers: [...baseHeaders, ["x-csrf-token", csrf]],
       body: encoded ? encoded.slice(0) : null,
     });
@@ -415,6 +416,10 @@ async function robloxPostWithCsrf(url, payload, extraHeaders = []) {
     json = JSON.parse(new TextDecoder().decode(result.body));
   } catch {}
   return { status: result.status, headers: result.headers, json };
+}
+
+async function robloxPostWithCsrf(url, payload, extraHeaders = []) {
+  return robloxMutationWithCsrf("POST", url, payload, extraHeaders);
 }
 
 // A Scramjet 2 browser on this origin (its controller) keeps its cookie jar in
@@ -1362,6 +1367,8 @@ function showLauncher() {
         </div>
         <nav class="nav-tabs" aria-label="Navegación">
           <button type="button" class="nav-tab is-active" data-tab="home">${iconMarkup("home")}Inicio</button>
+          <button type="button" class="nav-tab" data-tab="avatar">${iconMarkup("avatar")}Avatar</button>
+          <button type="button" class="nav-tab" data-tab="account">${iconMarkup("shield")}Cuenta</button>
           <button type="button" class="nav-tab" data-tab="settings">${iconMarkup("settings")}Configuración</button>
         </nav>
       </div>
@@ -1557,17 +1564,14 @@ function showLauncher() {
         <button type="button" class="downloader-button" hidden>${iconMarkup("download")}Descargar</button>
         <p class="cache-line" hidden><span class="cache-text"></span> <button type="button" class="cache-clear">${iconMarkup("trash")}Vaciar</button></p>
       </section>
-    </div>`;
+    </div>
+
+    <div class="tab-panel" data-panel="avatar" hidden></div>
+    <div class="tab-panel settings-section" data-panel="account" hidden></div>`;
 
   const navTabs = [...launcher.querySelectorAll(".nav-tab")];
   const panels = [...launcher.querySelectorAll(".tab-panel")];
-  for (const tab of navTabs) {
-    tab.addEventListener("click", () => {
-      const target = tab.dataset.tab;
-      for (const t of navTabs) t.classList.toggle("is-active", t === tab);
-      for (const p of panels) p.hidden = p.dataset.panel !== target;
-    });
-  }
+  let activeTab = "home";
 
   const accountAvatar = launcher.querySelector(".account-avatar");
   const accountLabel = launcher.querySelector(".account-label");
@@ -1579,7 +1583,48 @@ function showLauncher() {
   const friendsStatus = launcher.querySelector(".friends-status");
   const friendsList = launcher.querySelector(".friends-list");
   const friendsRefresh = launcher.querySelector(".friends-refresh");
+  let activeUser = null;
   let activeUserId = null;
+  let refreshAccount = async () => {};
+
+  const loadUserAvatar = async (userId) => {
+    try {
+      const res = await robloxJson(
+        `https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=${userId}&size=150x150&format=Png&isCircular=true&t=${Date.now()}`,
+      );
+      const url = res?.data?.[0]?.imageUrl;
+      if (url) {
+        accountAvatar.src = url;
+        accountAvatar.hidden = false;
+      }
+    } catch {}
+  };
+
+  const userSettings = initUserSettings({
+    avatarPanel: launcher.querySelector('[data-panel="avatar"]'),
+    accountPanel: launcher.querySelector('[data-panel="account"]'),
+    getUser: () => activeUser,
+    robloxJson,
+    robloxMutation: robloxMutationWithCsrf,
+    svgIcon,
+    iconMarkup,
+    askLogin: async () => {
+      await askForSession(false, { allowCancel: true });
+      await refreshAccount();
+    },
+    onAvatarUpdated: () => {
+      if (activeUserId) setTimeout(() => void loadUserAvatar(activeUserId), 550);
+    },
+  });
+
+  for (const tab of navTabs) {
+    tab.addEventListener("click", () => {
+      activeTab = tab.dataset.tab;
+      for (const t of navTabs) t.classList.toggle("is-active", t === tab);
+      for (const p of panels) p.hidden = p.dataset.panel !== activeTab;
+      userSettings.refreshActive(activeTab);
+    });
+  }
 
   const loadRecent = async () => {
     recentStatus.textContent = "Cargando recientes…";
@@ -1625,20 +1670,7 @@ function showLauncher() {
   };
   friendsRefresh.addEventListener("click", () => void loadFriends());
 
-  const loadUserAvatar = async (userId) => {
-    try {
-      const res = await robloxJson(
-        `https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=${userId}&size=150x150&format=Png&isCircular=true`,
-      );
-      const url = res?.data?.[0]?.imageUrl;
-      if (url) {
-        accountAvatar.src = url;
-        accountAvatar.hidden = false;
-      }
-    } catch {}
-  };
-
-  const refreshAccount = async () => {
+  refreshAccount = async () => {
     accountBtn.hidden = true;
     accountAvatar.hidden = true;
     if (!savedSession()) {
@@ -1648,13 +1680,16 @@ function showLauncher() {
     const user = savedSession() ? await currentUser().catch(() => null) : null;
     accountBtn.hidden = false;
     if (user?.name) {
+      activeUser = user;
       activeUserId = user.id ?? null;
       accountLabel.textContent = `${user.displayName ? `${user.displayName} (@${user.name})` : `@${user.name}`}${WISP === DIRECT_WISP_URL ? " · Direct" : ""}`;
       accountBtn.replaceChildren(svgIcon("logout"), document.createTextNode("Cerrar sesión"));
       accountBtn.classList.remove("primary");
       accountBtn.onclick = () => {
         forgetSession();
+        activeUser = null;
         activeUserId = null;
+        userSettings.resetSession();
         accountAvatar.hidden = true;
         friendsCard.hidden = true;
         friendsList.replaceChildren();
@@ -1665,7 +1700,9 @@ function showLauncher() {
         void loadFriends();
       }
     } else {
+      activeUser = null;
       activeUserId = null;
+      userSettings.resetSession();
       friendsCard.hidden = true;
       friendsList.replaceChildren();
       accountLabel.textContent = `Sin sesión${WISP === DIRECT_WISP_URL ? " · Direct" : ""}`;
@@ -1676,6 +1713,7 @@ function showLauncher() {
         void refreshAccount();
       };
     }
+    userSettings.refreshActive(activeTab);
     void loadRecent();
   };
   void refreshAccount();

@@ -982,10 +982,10 @@ async function searchGames(query) {
 // (WebGPU, or WebGL on Chrome before 156 on x86).
 const RENDERER_KEY = "blox.renderer";
 // The launcher's quality switch: WasmPlayer.js draws at devicePixelRatio ×
-// ?renderScale=, so 0.75 draws 56% of the pixels and 0.5 a quarter, which
-// eases the GPU and its memory under WebGL and WebGPU alike.
+// ?renderScale=, so 0.87 draws ~76% of the pixels, 0.75 draws 56% and 0.5 a
+// quarter, which eases the GPU and its memory under WebGL and WebGPU alike.
 const SCALE_KEY = "blox.renderScale";
-const SCALES = ["1", "0.75", "0.5", "0.4"];
+const SCALES = ["1", "0.87", "0.75", "0.5", "0.4"];
 const THEME_KEY = "blox.theme";
 const SHOW_FPS_KEY = "blox.showFps";
 const PERF_MODE_KEY = "blox.perfMode";
@@ -1477,7 +1477,8 @@ function showLauncher() {
             <span class="setting-desc quality-hint"></span>
           </div>
           <fieldset class="renderer-switch quality-switch">
-            <label><input type="radio" name="scale" value="1"> Alta</label>
+            <label><input type="radio" name="scale" value="1"> Máxima</label>
+            <label><input type="radio" name="scale" value="0.87"> Alta</label>
             <label><input type="radio" name="scale" value="0.75"> Media</label>
             <label><input type="radio" name="scale" value="0.5"> Rendimiento</label>
             <label><input type="radio" name="scale" value="0.4"> Muy baja</label>
@@ -1755,6 +1756,7 @@ function showLauncher() {
   const qualityHint = launcher.querySelector(".quality-hint");
   const qualityHints = {
     "1": "Resolución completa (100 %).",
+    "0.87": "Dibuja ~76 % de los píxeles: alta nitidez con menos consumo de GPU.",
     "0.75": "Dibuja ~56 % de los píxeles: más FPS y menos consumo de GPU.",
     "0.5": "Dibuja 25 % de los píxeles: gran aumento de FPS.",
     "0.4": "Dibuja 16 % de los píxeles: máximo rendimiento en GPU integrada.",
